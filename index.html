@@ -1,0 +1,1646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteCare Dental Atelier | Luxury Clinical Dentistry</title>
+    <meta name="description" content="EliteCare Dental Atelier delivers premium smile design, painless dentistry, and advanced digital treatment planning in a luxury clinical environment.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Animista reference source for handcrafted keyframes used below -->
+    <link rel="preconnect" href="https://animista.net">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- AOS -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    <!-- Hover.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/hover.css/2.3.1/css/hover-min.css">
+    <!-- Vivify -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vivify@1.0.0/vivify.min.css">
+
+    <style>
+        :root {
+            --mint: #2EC4B6;
+            --mint-deep: #18877f;
+            --mint-soft: rgba(46, 196, 182, 0.12);
+            --gold: #C8A96A;
+            --gold-soft: rgba(200, 169, 106, 0.16);
+            --white: #FFFFFF;
+            --grey: #F5F7FA;
+            --ink: #1A1A1A;
+            --slate: #465164;
+            --glass: rgba(255, 255, 255, 0.7);
+            --line: rgba(255, 255, 255, 0.78);
+            --radius-xl: 36px;
+            --radius-lg: 24px;
+            --radius-md: 16px;
+            --section-pad: 112px 5%;
+            --shadow-soft: 0 24px 60px rgba(18, 36, 42, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            color: var(--ink);
+            background:
+                radial-gradient(circle at 9% 12%, rgba(46, 196, 182, 0.2), transparent 35%),
+                radial-gradient(circle at 90% 22%, rgba(200, 169, 106, 0.12), transparent 30%),
+                radial-gradient(circle at 65% 85%, rgba(46, 196, 182, 0.11), transparent 40%),
+                linear-gradient(140deg, #ffffff 0%, #f6faf9 46%, #f3f6fa 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5 {
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.01em;
+        }
+
+        p {
+            line-height: 1.75;
+            color: var(--slate);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 12px;
+            background: #fff;
+            color: #1b3a44;
+            border-radius: 999px;
+            padding: 10px 16px;
+            z-index: 9999;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+        }
+
+        .skip-link:focus {
+            left: 12px;
+        }
+
+        .cursor-aura {
+            position: fixed;
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(46, 196, 182, 0.2) 0%, rgba(46, 196, 182, 0) 70%);
+            pointer-events: none;
+            z-index: -1;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.2s ease;
+            opacity: 0;
+        }
+
+        .bg-orb {
+            position: fixed;
+            border-radius: 999px;
+            filter: blur(100px);
+            z-index: -4;
+            pointer-events: none;
+        }
+
+        .orb-a {
+            width: 42vw;
+            height: 42vw;
+            background: rgba(46, 196, 182, 0.18);
+            top: -14vw;
+            left: -12vw;
+        }
+
+        .orb-b {
+            width: 34vw;
+            height: 34vw;
+            background: rgba(200, 169, 106, 0.13);
+            right: -11vw;
+            top: 18vh;
+        }
+
+        .orb-c {
+            width: 30vw;
+            height: 30vw;
+            background: rgba(46, 196, 182, 0.14);
+            right: 12vw;
+            bottom: -14vw;
+        }
+
+        .noise-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            pointer-events: none;
+            opacity: 0.03;
+            background-image: radial-gradient(#1a1a1a 0.6px, transparent 0.6px);
+            background-size: 3px 3px;
+        }
+
+        #preloader {
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(140deg, #f6faf9, #ffffff);
+            display: grid;
+            place-items: center;
+            z-index: 2000;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-shell {
+            text-align: center;
+        }
+
+        .loader-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            color: var(--mint-deep);
+            margin-bottom: 10px;
+        }
+
+        .loader-line {
+            width: 180px;
+            height: 4px;
+            margin: 0 auto;
+            border-radius: 999px;
+            overflow: hidden;
+            background: rgba(46, 196, 182, 0.15);
+        }
+
+        .loader-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(140deg, var(--mint), #67d9cf);
+        }
+
+        .site-wrap {
+            position: relative;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(1340px, 94%);
+            z-index: 1100;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 20px 14px 26px;
+            background: var(--glass);
+            border: 1px solid var(--line);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            box-shadow: 0 16px 40px rgba(20, 38, 42, 0.1);
+            transition: top 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .navbar.scrolled {
+            top: 10px;
+            box-shadow: 0 24px 54px rgba(20, 38, 42, 0.15);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--mint-deep);
+            letter-spacing: 0.02em;
+        }
+
+        .logo span {
+            color: var(--ink);
+        }
+
+        .menu-btn {
+            border: 0;
+            background: transparent;
+            font-size: 1.38rem;
+            color: var(--ink);
+            display: none;
+            cursor: pointer;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #2b3340;
+        }
+
+        .nav-links a.active {
+            color: var(--mint-deep);
+        }
+
+        .btn {
+            border-radius: 999px;
+            border: 0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.28s ease;
+        }
+
+        .btn-mint {
+            padding: 14px 26px;
+            color: #fff;
+            background: linear-gradient(140deg, var(--mint), #53d2c7);
+            box-shadow: 0 12px 30px rgba(46, 196, 182, 0.32);
+        }
+
+        .btn-mint:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(46, 196, 182, 0.34);
+        }
+
+        .btn-gold {
+            padding: 12px 22px;
+            color: #fff;
+            background: linear-gradient(140deg, #c8a96a, #b98f46);
+            box-shadow: 0 12px 28px rgba(200, 169, 106, 0.34);
+        }
+
+        .btn-ghost {
+            padding: 13px 22px;
+            color: #2d3644;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(40, 56, 70, 0.14);
+        }
+
+        .hero {
+            padding: 164px 5% 90px;
+            position: relative;
+        }
+
+        .hero-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.07fr 0.93fr;
+            gap: 34px;
+            align-items: center;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 0.76rem;
+            letter-spacing: 0.17em;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--mint-deep);
+            border-radius: 999px;
+            background: rgba(46, 196, 182, 0.14);
+            padding: 9px 14px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.8rem, 6.3vw, 5.4rem);
+            line-height: 1.03;
+            margin-bottom: 16px;
+            max-width: 820px;
+        }
+
+        .hero h1 span {
+            color: var(--mint-deep);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2.2vw, 1.24rem);
+            max-width: 650px;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-bottom: 26px;
+        }
+
+        .quick-points {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(120px, 1fr));
+            gap: 10px;
+            max-width: 650px;
+        }
+
+        .point-chip {
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            text-align: center;
+            padding: 12px;
+            font-size: 0.82rem;
+            color: #2d3948;
+        }
+
+        .hero-right {
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--line);
+            padding: 22px;
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(18px);
+        }
+
+        .hero-visual {
+            border-radius: 22px;
+            border: 1px solid rgba(255, 255, 255, 0.92);
+            padding: 18px;
+            background: linear-gradient(145deg, rgba(46, 196, 182, 0.14), rgba(255, 255, 255, 0.85));
+            margin-bottom: 14px;
+        }
+
+        .clinic-view {
+            border-radius: 16px;
+            min-height: 280px;
+            display: grid;
+            place-items: center;
+            text-align: center;
+            color: #2d6c67;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            background:
+                radial-gradient(circle at 18% 20%, rgba(255, 255, 255, 0.9), transparent 35%),
+                linear-gradient(145deg, rgba(46, 196, 182, 0.22), rgba(245, 247, 250, 0.85));
+            border: 1px dashed rgba(46, 196, 182, 0.42);
+            padding: 20px;
+        }
+
+        .hero-counters {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .counter-card {
+            border-radius: 12px;
+            padding: 12px;
+            background: #fff;
+            border: 1px solid rgba(28, 45, 52, 0.1);
+        }
+
+        .counter-card strong {
+            font-size: 1.2rem;
+            color: var(--gold);
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .counter-card span {
+            font-size: 0.8rem;
+            color: #3f4a5b;
+        }
+
+        .ticker {
+            margin: 26px auto 0;
+            width: min(1340px, 100%);
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            background: rgba(255, 255, 255, 0.68);
+        }
+
+        .ticker-track {
+            display: flex;
+            width: max-content;
+            animation: ticker-move 20s linear infinite;
+        }
+
+        .ticker-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 22px;
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: #2f3a4d;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+
+        .ticker-item i {
+            color: var(--gold);
+            font-style: normal;
+        }
+
+        @keyframes ticker-move {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+
+        .section {
+            padding: var(--section-pad);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 830px;
+            margin: 0 auto 56px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+            margin-bottom: 10px;
+        }
+
+        .about-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.72);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--line);
+            box-shadow: var(--shadow-soft);
+            backdrop-filter: blur(14px);
+            padding: 30px;
+        }
+
+        .glass-card h3 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .promise-list {
+            margin-top: 14px;
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+
+        .promise-list li {
+            position: relative;
+            padding-left: 24px;
+            color: #344050;
+        }
+
+        .promise-list li::before {
+            content: "";
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 0 4px rgba(46, 196, 182, 0.15);
+            position: absolute;
+            left: 2px;
+            top: 8px;
+        }
+
+        .journey-grid {
+            margin-top: 14px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .journey-step {
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid rgba(32, 48, 55, 0.1);
+            padding: 14px;
+        }
+
+        .journey-step h4 {
+            font-size: 1.2rem;
+            margin-bottom: 4px;
+        }
+
+        .services-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 18px;
+        }
+
+        .service {
+            position: relative;
+            background: linear-gradient(155deg, rgba(255, 255, 255, 0.95), rgba(245, 247, 250, 0.92));
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 16px 34px rgba(20, 36, 42, 0.08);
+            min-height: 230px;
+            overflow: hidden;
+        }
+
+        .service::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, rgba(46, 196, 182, 0.12), transparent 42%);
+            pointer-events: none;
+        }
+
+        .service-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 14px;
+            display: grid;
+            place-items: center;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 14px;
+            background: linear-gradient(140deg, #c8a96a, #b58c44);
+            box-shadow: 0 10px 24px rgba(200, 169, 106, 0.32);
+        }
+
+        .service h3 {
+            font-size: 1.65rem;
+            margin-bottom: 8px;
+        }
+
+        .labs-section {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        .case-wrap {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .case-card {
+            border-radius: 16px;
+            background: #fff;
+            border: 1px solid rgba(24, 40, 48, 0.1);
+            padding: 14px;
+        }
+
+        .case-visual {
+            height: 128px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            background:
+                linear-gradient(120deg, rgba(46, 196, 182, 0.2), rgba(245, 247, 250, 0.9)),
+                repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.2) 0 12px, rgba(255, 255, 255, 0.45) 12px 24px);
+            border: 1px solid rgba(46, 196, 182, 0.32);
+        }
+
+        .tech-bands {
+            margin-top: 16px;
+            display: grid;
+            gap: 10px;
+        }
+
+        .tech-pill {
+            border-radius: 12px;
+            padding: 11px 13px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(24, 40, 45, 0.1);
+            font-size: 0.88rem;
+            color: #334052;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .stats-grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .stat {
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            padding: 12px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            color: var(--mint-deep);
+            font-family: 'Playfair Display', serif;
+            font-size: 1.9rem;
+            margin-bottom: 3px;
+        }
+
+        .pricing-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .pricing {
+            border-radius: 22px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 18px 36px rgba(20, 36, 44, 0.08);
+            padding: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pricing.featured {
+            border-color: rgba(200, 169, 106, 0.46);
+            background: linear-gradient(165deg, rgba(255, 255, 255, 0.95), rgba(200, 169, 106, 0.13));
+            box-shadow: 0 20px 48px rgba(200, 169, 106, 0.2);
+        }
+
+        .chip {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            border-radius: 999px;
+            color: #fff;
+            background: linear-gradient(145deg, #c8a96a, #ab823d);
+            padding: 7px 10px;
+            font-size: 0.68rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .pricing h3 {
+            font-size: 2rem;
+        }
+
+        .price-tag {
+            color: var(--gold);
+            margin: 12px 0;
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .pricing ul {
+            list-style: none;
+            display: grid;
+            gap: 9px;
+            margin: 14px 0 18px;
+        }
+
+        .pricing li {
+            position: relative;
+            padding-left: 20px;
+            color: #394657;
+        }
+
+        .pricing li::before {
+            content: "✦";
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-size: 0.8rem;
+        }
+
+        .reviews-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .review {
+            border-radius: 18px;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.72);
+            box-shadow: 0 14px 32px rgba(20, 32, 42, 0.08);
+            padding: 20px;
+        }
+
+        .stars {
+            color: var(--gold);
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+        }
+
+        .review em {
+            display: block;
+            margin-bottom: 10px;
+            color: #3c4758;
+        }
+
+        .faq-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+            display: grid;
+            gap: 12px;
+        }
+
+        .faq-item {
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            background: rgba(255, 255, 255, 0.77);
+            overflow: hidden;
+            box-shadow: 0 10px 24px rgba(16, 34, 40, 0.07);
+        }
+
+        .faq-btn {
+            width: 100%;
+            border: 0;
+            background: transparent;
+            text-align: left;
+            padding: 16px;
+            font-family: inherit;
+            color: #223041;
+            font-weight: 700;
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            cursor: pointer;
+        }
+
+        .faq-btn span:last-child {
+            color: var(--mint-deep);
+            font-size: 1rem;
+        }
+
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 16px;
+        }
+
+        .faq-content p {
+            padding-bottom: 16px;
+        }
+
+        .contact-grid {
+            max-width: 1340px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 0.94fr 1.06fr;
+            gap: 14px;
+        }
+
+        .contact-card {
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.77);
+            border: 1px solid var(--line);
+            box-shadow: 0 16px 36px rgba(20, 34, 42, 0.09);
+            padding: 24px;
+        }
+
+        .contact-card h3 {
+            font-size: 1.95rem;
+            margin-bottom: 8px;
+        }
+
+        .contact-list {
+            margin-top: 12px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .contact-list div {
+            border-radius: 12px;
+            background: #fff;
+            border: 1px solid rgba(28, 44, 55, 0.1);
+            padding: 11px;
+            color: #384557;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .form-grid .full {
+            grid-column: span 2;
+        }
+
+        .field {
+            width: 100%;
+            border-radius: 11px;
+            border: 1px solid rgba(23, 39, 46, 0.16);
+            padding: 11px 12px;
+            font-family: inherit;
+            color: #1c2d39;
+            background: rgba(255, 255, 255, 0.86);
+        }
+
+        .field:focus {
+            outline: 2px solid rgba(46, 196, 182, 0.3);
+            border-color: rgba(46, 196, 182, 0.55);
+        }
+
+        textarea.field {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .footer {
+            padding: 44px 5% 28px;
+        }
+
+        .footer-shell {
+            max-width: 1340px;
+            margin: 0 auto;
+            border-radius: 28px;
+            background: rgba(24, 28, 31, 0.96);
+            color: #f6f9fa;
+            padding: 28px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr 1fr;
+            gap: 16px;
+        }
+
+        .footer-shell p,
+        .footer-shell a {
+            color: rgba(246, 249, 250, 0.75);
+        }
+
+        .footer-shell a:hover {
+            color: #fff;
+        }
+
+        .copyright {
+            margin-top: 20px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            text-align: center;
+            color: rgba(246, 249, 250, 0.62);
+            font-size: 0.86rem;
+        }
+
+        .floating-cta {
+            position: fixed;
+            right: 16px;
+            bottom: 16px;
+            z-index: 1200;
+            display: grid;
+            gap: 8px;
+        }
+
+        .float-btn {
+            border-radius: 999px;
+            padding: 11px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #fff;
+            border: 0;
+            cursor: pointer;
+            box-shadow: 0 14px 30px rgba(18, 34, 46, 0.18);
+        }
+
+        .float-btn.call {
+            background: linear-gradient(135deg, var(--mint), #41d0c3);
+        }
+
+        .float-btn.whatsapp {
+            background: linear-gradient(135deg, #26a56a, #2fcf7f);
+        }
+
+        .reveal-up {
+            animation: reveal-up 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) both;
+        }
+
+        @keyframes reveal-up {
+            0% {
+                transform: translateY(40px);
+                opacity: 0;
+                filter: blur(8px);
+            }
+            100% {
+                transform: translateY(0);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        .blur-pop {
+            animation: blur-pop 0.95s cubic-bezier(0.23, 1, 0.32, 1) both;
+        }
+
+        @keyframes blur-pop {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+                filter: blur(10px);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+                filter: blur(0);
+            }
+        }
+
+        @media (max-width: 1120px) {
+            .hero-grid,
+            .about-grid,
+            .labs-section,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid,
+            .pricing-grid,
+            .reviews-grid,
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .hero-right {
+                max-width: 760px;
+                margin-inline: auto;
+            }
+        }
+
+        @media (max-width: 790px) {
+            :root {
+                --section-pad: 84px 5%;
+            }
+
+            .menu-btn {
+                display: inline-grid;
+                place-items: center;
+            }
+
+            .nav-links {
+                position: absolute;
+                width: 100%;
+                left: 0;
+                top: 72px;
+                background: rgba(255, 255, 255, 0.96);
+                border-radius: 20px;
+                border: 1px solid rgba(255, 255, 255, 0.95);
+                box-shadow: 0 18px 35px rgba(20, 34, 44, 0.12);
+                display: none;
+                flex-direction: column;
+                padding: 18px;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .hero {
+                padding-top: 128px;
+            }
+
+            .quick-points,
+            .hero-counters,
+            .services-grid,
+            .pricing-grid,
+            .reviews-grid,
+            .footer-grid,
+            .case-wrap,
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid .full {
+                grid-column: auto;
+            }
+
+            .ticker-item {
+                font-size: 0.78rem;
+                padding: 9px 14px;
+            }
+
+            .navbar {
+                width: 92%;
+                padding-inline: 18px;
+            }
+
+            .floating-cta {
+                right: 12px;
+                bottom: 12px;
+            }
+
+            .float-btn {
+                font-size: 0.76rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#mainContent" class="skip-link">Skip to content</a>
+
+    <div id="preloader">
+        <div class="loader-shell">
+            <div class="loader-logo animate__animated animate__fadeInDown">EliteCare.</div>
+            <div class="loader-line">
+                <div class="loader-fill" id="loaderFill"></div>
+            </div>
+            <p style="margin-top: 10px; font-size: 0.88rem; color: #4a5b62;">Preparing your premium consultation experience</p>
+        </div>
+    </div>
+
+    <div class="cursor-aura" id="cursorAura"></div>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+    <div class="bg-orb orb-c"></div>
+    <div class="noise-layer"></div>
+
+    <div class="site-wrap">
+        <nav class="navbar animate__animated animate__fadeInDown" id="navbar">
+            <a href="#home" class="logo">EliteCare<span>.</span></a>
+            <button class="menu-btn" id="menuBtn" aria-label="Open navigation">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#about" class="hvr-underline-from-center nav-item">About</a>
+                <a href="#services" class="hvr-underline-from-center nav-item">Treatments</a>
+                <a href="#labs" class="hvr-underline-from-center nav-item">Smile Lab</a>
+                <a href="#pricing" class="hvr-underline-from-center nav-item">Plans</a>
+                <a href="#contact" class="btn btn-gold hvr-float-shadow">Book Visit</a>
+            </div>
+        </nav>
+
+        <main id="mainContent">
+            <header class="hero" id="home">
+                <div class="hero-grid">
+                    <div>
+                        <span class="eyebrow animate__animated animate__fadeInUp">Luxury Clinical Dentistry | New Delhi</span>
+                        <h1 class="reveal-up">Premium Smile Design with <span>Medical Precision</span> and Spa-Like Calm.</h1>
+                        <p class="hero-copy">EliteCare Dental Atelier is built for people who want world-class outcomes without fear, confusion, or rushed decisions. We combine digital diagnostics, minimally invasive workflows, and luxury comfort standards for every appointment.</p>
+
+                        <div class="hero-actions">
+                            <a href="#contact" class="btn btn-mint hvr-bob">Reserve Consultation</a>
+                            <a href="#services" class="btn btn-ghost hvr-forward">Explore Treatments</a>
+                        </div>
+
+                        <div class="quick-points vivify fadeInTop delay-100">
+                            <div class="point-chip">NABH-Style Sterile Workflow</div>
+                            <div class="point-chip">AI-Guided Smile Planning</div>
+                            <div class="point-chip">Comfort-First Dentistry</div>
+                        </div>
+                    </div>
+
+                    <aside class="hero-right blur-pop" data-aos="zoom-in-left">
+                        <div class="hero-visual">
+                            <div class="clinic-view">Private Chairside Suite<br>Digital Scan + Guided Precision Workflow</div>
+                        </div>
+                        <div class="hero-counters">
+                            <div class="counter-card">
+                                <strong>14,200+</strong>
+                                <span>smiles transformed</span>
+                            </div>
+                            <div class="counter-card">
+                                <strong>30 min</strong>
+                                <span>express diagnostics</span>
+                            </div>
+                            <div class="counter-card">
+                                <strong>4.9/5</strong>
+                                <span>patient satisfaction</span>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+
+                <div class="ticker">
+                    <div class="ticker-track" id="tickerTrack">
+                        <div class="ticker-item"><i>✦</i> CBCT Diagnostics</div>
+                        <div class="ticker-item"><i>✦</i> Intraoral 3D Scan</div>
+                        <div class="ticker-item"><i>✦</i> Laser Dentistry</div>
+                        <div class="ticker-item"><i>✦</i> Guided Implants</div>
+                        <div class="ticker-item"><i>✦</i> Smile Simulation</div>
+                        <div class="ticker-item"><i>✦</i> Single Visit Protocols</div>
+                        <div class="ticker-item"><i>✦</i> CBCT Diagnostics</div>
+                        <div class="ticker-item"><i>✦</i> Intraoral 3D Scan</div>
+                        <div class="ticker-item"><i>✦</i> Laser Dentistry</div>
+                        <div class="ticker-item"><i>✦</i> Guided Implants</div>
+                        <div class="ticker-item"><i>✦</i> Smile Simulation</div>
+                        <div class="ticker-item"><i>✦</i> Single Visit Protocols</div>
+                    </div>
+                </div>
+            </header>
+
+            <section id="about" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">Clinical Philosophy</span>
+                    <h2>Designed Like a Luxury Atelier, Run Like a Precision Lab</h2>
+                    <p>Every material, protocol, and appointment flow is designed to feel calm and premium while meeting strict medical hygiene and predictable clinical outcomes.</p>
+                </div>
+
+                <div class="about-grid">
+                    <article class="glass-card" data-aos="fade-right">
+                        <h3>What Makes Us Different</h3>
+                        <p>You see your treatment roadmap before treatment starts: diagnosis, expected result, and transparent quote bands.</p>
+                        <ul class="promise-list">
+                            <li>Instrument traceability and sterilization transparency</li>
+                            <li>Microscope and guided-tech precision for safer interventions</li>
+                            <li>Calm sensory environment to reduce dental anxiety</li>
+                            <li>Dedicated concierge from consultation to final review</li>
+                        </ul>
+                    </article>
+
+                    <article class="glass-card" data-aos="fade-left">
+                        <h3>Consultation Journey</h3>
+                        <div class="journey-grid">
+                            <div class="journey-step">
+                                <h4>01. Diagnostics</h4>
+                                <p>CBCT, intraoral scan, bite mapping, and tissue analysis.</p>
+                            </div>
+                            <div class="journey-step">
+                                <h4>02. Smile Blueprint</h4>
+                                <p>Preview your result with digital design and simulation.</p>
+                            </div>
+                            <div class="journey-step">
+                                <h4>03. Guided Delivery</h4>
+                                <p>Pain-minimized treatment with precision checkpoints.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="services" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">Signature Treatments</span>
+                    <h2>High-Aesthetic, High-Precision Care</h2>
+                    <p>Structured treatment pathways for natural smiles, long-term function, and premium patient comfort.</p>
+                </div>
+
+                <div class="services-grid">
+                    <article class="service vivify popIn" data-aos="fade-up">
+                        <div class="service-icon">✦</div>
+                        <h3>Veneer Atelier</h3>
+                        <p>Handcrafted ceramic veneers with natural translucency and bite harmony.</p>
+                    </article>
+                    <article class="service vivify popIn" data-aos="fade-up" data-aos-delay="70">
+                        <div class="service-icon">✧</div>
+                        <h3>Cold Laser Whitening</h3>
+                        <p>Fast brightening protocol designed for minimal sensitivity and even shade lift.</p>
+                    </article>
+                    <article class="service vivify popIn" data-aos="fade-up" data-aos-delay="140">
+                        <div class="service-icon">⚜</div>
+                        <h3>Clear Aligner Suite</h3>
+                        <p>AI-guided alignment plans with discreet trays and predictable movement.</p>
+                    </article>
+                    <article class="service" data-aos="fade-up" data-aos-delay="210">
+                        <div class="service-icon">⚙</div>
+                        <h3>Guided Implants</h3>
+                        <p>Flapless surgical guidance for precise implant positioning and smooth healing.</p>
+                    </article>
+                    <article class="service" data-aos="fade-up" data-aos-delay="280">
+                        <div class="service-icon">♔</div>
+                        <h3>Full Smile Rehab</h3>
+                        <p>Occlusion correction and complete aesthetic rehabilitation for complex cases.</p>
+                    </article>
+                    <article class="service" data-aos="fade-up" data-aos-delay="350">
+                        <div class="service-icon">♡</div>
+                        <h3>Single Visit RCT</h3>
+                        <p>Microscope-enhanced endodontics for efficient, comfortable recovery.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="labs" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">Smile Lab</span>
+                    <h2>Before / After Simulation and Clinical Intelligence</h2>
+                    <p>Case simulation framework that blends facial proportions, function, and aesthetics for highly personalized outcomes.</p>
+                </div>
+
+                <div class="labs-section">
+                    <article class="glass-card" data-aos="fade-right">
+                        <h3>Case Studio</h3>
+                        <p>Preview how treatment decisions influence your final smile with visual planning snapshots.</p>
+                        <div class="case-wrap">
+                            <div class="case-card">
+                                <div class="case-visual"></div>
+                                <h4>Executive Veneer Case</h4>
+                                <p>Shade design + lip line balancing.</p>
+                            </div>
+                            <div class="case-card">
+                                <div class="case-visual"></div>
+                                <h4>Aligner Correction</h4>
+                                <p>10-month non-extraction roadmap.</p>
+                            </div>
+                            <div class="case-card">
+                                <div class="case-visual"></div>
+                                <h4>Implant Restoration</h4>
+                                <p>Guided placement with digital crown fit.</p>
+                            </div>
+                            <div class="case-card">
+                                <div class="case-visual"></div>
+                                <h4>Functional Rehab</h4>
+                                <p>Bite correction + aesthetic finish.</p>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="glass-card" data-aos="fade-left">
+                        <h3>Technology Stack</h3>
+                        <p>Equipment selected to reduce uncertainty and improve comfort in every clinical stage.</p>
+                        <div class="tech-bands">
+                            <div class="tech-pill"><span>CBCT 3D Diagnostics</span><strong>Active</strong></div>
+                            <div class="tech-pill"><span>Digital Impression Scanner</span><strong>100%</strong></div>
+                            <div class="tech-pill"><span>Laser Soft-Tissue Systems</span><strong>Daily</strong></div>
+                            <div class="tech-pill"><span>Guided Surgical Planning</span><strong>Protocol</strong></div>
+                        </div>
+                        <div class="stats-grid">
+                            <div class="stat"><strong>99.2%</strong><span>case acceptance clarity</span></div>
+                            <div class="stat"><strong>0 Guess</strong><span>guided planning model</span></div>
+                            <div class="stat"><strong>45%</strong><span>reduced chair time</span></div>
+                            <div class="stat"><strong>24x7</strong><span>sterility documentation</span></div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="pricing" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">Transparent Plans</span>
+                    <h2>Premium Packages with Clear Scope</h2>
+                    <p>Gold accents are reserved for highlight plans and premium action points, keeping the visual identity clean and medical-trust centered.</p>
+                </div>
+
+                <div class="pricing-grid">
+                    <article class="pricing" data-aos="fade-up">
+                        <h3>Essential Oral Care</h3>
+                        <p>Prevention-first annual maintenance package.</p>
+                        <div class="price-tag">Rs 14,900</div>
+                        <ul>
+                            <li>Comprehensive exam and scan</li>
+                            <li>Deep cleaning and polish protocol</li>
+                            <li>Personalized preventive roadmap</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-mint">Choose Essential</a>
+                    </article>
+
+                    <article class="pricing featured" data-aos="fade-up" data-aos-delay="90">
+                        <span class="chip">Most Preferred</span>
+                        <h3>Smile Prime</h3>
+                        <p>Visible smile upgrade with advanced planning.</p>
+                        <div class="price-tag">Rs 89,000</div>
+                        <ul>
+                            <li>Smile simulation and facial design</li>
+                            <li>Whitening or contouring protocol</li>
+                            <li>Priority concierge and follow-up</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-gold">Choose Prime</a>
+                    </article>
+
+                    <article class="pricing" data-aos="fade-up" data-aos-delay="180">
+                        <h3>Atelier Elite</h3>
+                        <p>Advanced rehabilitation and multi-specialty care.</p>
+                        <div class="price-tag">Custom Quote</div>
+                        <ul>
+                            <li>Dedicated treatment coordinator</li>
+                            <li>Multi-specialist planning board</li>
+                            <li>Executive scheduling and reviews</li>
+                        </ul>
+                        <a href="#contact" class="btn btn-mint">Get Elite Assessment</a>
+                    </article>
+                </div>
+            </section>
+
+            <section id="reviews" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">Patient Stories</span>
+                    <h2>Clinically Trusted, Emotionally Comforting</h2>
+                    <p>Outcomes that look premium, feel natural, and are delivered with high transparency at every stage.</p>
+                </div>
+
+                <div class="reviews-grid">
+                    <article class="review" data-aos="fade-up">
+                        <div class="stars">★★★★★</div>
+                        <em>"This is not a regular clinic. The team explained every step and the result looked naturally refined."</em>
+                        <p>Priya S., Founder</p>
+                    </article>
+                    <article class="review" data-aos="fade-up" data-aos-delay="90">
+                        <div class="stars">★★★★★</div>
+                        <em>"No chaos, no pressure. Just clear diagnosis, premium execution, and great comfort control."</em>
+                        <p>Rahul M., Product Lead</p>
+                    </article>
+                    <article class="review" data-aos="fade-up" data-aos-delay="180">
+                        <div class="stars">★★★★★</div>
+                        <em>"I used to avoid dentists. Their pain-minimized protocol changed my relationship with treatment."</em>
+                        <p>Ananya K., Consultant</p>
+                    </article>
+                </div>
+            </section>
+
+            <section id="faq" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">FAQ</span>
+                    <h2>Questions Patients Ask Before Booking</h2>
+                    <p>Clear answers for comfort, planning, pricing clarity, and treatment confidence.</p>
+                </div>
+
+                <div class="faq-wrap" id="faqWrap">
+                    <article class="faq-item" data-aos="fade-up">
+                        <button class="faq-btn" type="button">
+                            <span>Do you provide painless treatment options?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-content">
+                            <p>Yes. We use modern anesthetic protocols, comfort pacing, and guided workflows to reduce discomfort significantly.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item" data-aos="fade-up" data-aos-delay="70">
+                        <button class="faq-btn" type="button">
+                            <span>Will I know the final smile design before treatment?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-content">
+                            <p>Yes. You receive digital scans and a smile simulation preview so you can approve aesthetics before execution starts.</p>
+                        </div>
+                    </article>
+                    <article class="faq-item" data-aos="fade-up" data-aos-delay="140">
+                        <button class="faq-btn" type="button">
+                            <span>Is this website ready for launch without backend?</span>
+                            <span>+</span>
+                        </button>
+                        <div class="faq-content">
+                            <p>Yes. This build is fully static, ready-to-deploy, and includes a front-end appointment flow with demo confirmation behavior.</p>
+                        </div>
+                    </article>
+                </div>
+            </section>
+
+            <section id="contact" class="section">
+                <div class="section-header" data-aos="fade-up">
+                    <span class="eyebrow">Reserve Visit</span>
+                    <h2>Book Your Precision Consultation</h2>
+                    <p>Fast callback flow, concierge coordination, and private appointment windows.</p>
+                </div>
+
+                <div class="contact-grid">
+                    <article class="contact-card" data-aos="fade-right">
+                        <h3>Clinic Concierge</h3>
+                        <p>Private slots and guided onboarding for a stress-free first visit.</p>
+                        <div class="contact-list">
+                            <div>123 Luxury Avenue, Phase 1, New Delhi 110001</div>
+                            <div>+91 98765 43210</div>
+                            <div>hello@elitecaredental.com</div>
+                            <div>Mon-Fri: 10 AM-7 PM | Sat: 10 AM-4 PM</div>
+                        </div>
+                    </article>
+
+                    <article class="contact-card" data-aos="fade-left">
+                        <h3>Appointment Request</h3>
+                        <form id="appointmentForm" class="form-grid">
+                            <input class="field" type="text" name="name" placeholder="Full name" required>
+                            <input class="field" type="tel" name="phone" placeholder="Phone number" required>
+                            <select class="field full" name="service" required>
+                                <option value="" selected disabled>Select treatment interest</option>
+                                <option>Smile Design</option>
+                                <option>Veneers</option>
+                                <option>Aligners</option>
+                                <option>Implants</option>
+                                <option>General Consultation</option>
+                            </select>
+                            <textarea class="field full" name="message" placeholder="Share your concern"></textarea>
+                            <button class="btn btn-mint full hvr-grow" type="submit">Request Callback</button>
+                            <p class="full" id="formStatus" style="font-size: 0.86rem; color: #2f4a55;"></p>
+                        </form>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-shell">
+                <div class="footer-grid">
+                    <div>
+                        <h3 style="font-size: 2rem; color: var(--mint); margin-bottom: 8px;">EliteCare.</h3>
+                        <p>Luxury destination for aesthetic and clinical dentistry, built for confidence, comfort, and long-term trust.</p>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 10px; font-size: 1.35rem;">Quick Links</h4>
+                        <p><a href="#about">About</a></p>
+                        <p><a href="#services">Treatments</a></p>
+                        <p><a href="#labs">Smile Lab</a></p>
+                        <p><a href="#pricing">Plans</a></p>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom: 10px; font-size: 1.35rem;">Trust Promise</h4>
+                        <p>Sterility and clinical precision first</p>
+                        <p>Transparent planning and pricing</p>
+                        <p>Comfort-focused patient experience</p>
+                    </div>
+                </div>
+                <div class="copyright">© 2026 EliteCare Dental Atelier. All rights reserved.</div>
+            </div>
+        </footer>
+
+        <div class="floating-cta vivify fadeInBottom delay-200">
+            <button class="float-btn call" onclick="window.location.href='tel:+919876543210'">Call Concierge</button>
+            <button class="float-btn whatsapp" onclick="window.open('https://wa.me/919876543210', '_blank')">WhatsApp</button>
+        </div>
+    </div>
+
+    <!-- GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <!-- Anime.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <!-- AOS -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Motion One -->
+    <script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+
+    <script>
+        const menuBtn = document.getElementById('menuBtn');
+        const navLinks = document.getElementById('navLinks');
+        const navbar = document.getElementById('navbar');
+        const appointmentForm = document.getElementById('appointmentForm');
+        const formStatus = document.getElementById('formStatus');
+        const preloader = document.getElementById('preloader');
+        const loaderFill = document.getElementById('loaderFill');
+        const cursorAura = document.getElementById('cursorAura');
+        const navItems = document.querySelectorAll('.nav-item');
+
+        menuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        navLinks.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
+        });
+
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 22);
+        });
+
+        // Animate loader using Anime.js for smooth staged entrance.
+        anime({
+            targets: '#loaderFill',
+            width: ['0%', '100%'],
+            duration: 1300,
+            easing: 'easeInOutQuad',
+            complete: () => {
+                preloader.classList.add('hidden');
+            }
+        });
+
+        AOS.init({
+            duration: 850,
+            once: true,
+            offset: 65,
+            easing: 'ease-out-cubic'
+        });
+
+        // GSAP hero timeline and staged micro reveals.
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+            .from('.hero-copy', { y: 28, opacity: 0, duration: 0.8 }, 0.15)
+            .from('.hero-actions .btn', { y: 16, opacity: 0, stagger: 0.1, duration: 0.55 }, 0.35)
+            .from('.point-chip', { y: 14, opacity: 0, stagger: 0.06, duration: 0.45 }, 0.56)
+            .from('.counter-card', { y: 12, opacity: 0, stagger: 0.08, duration: 0.45 }, 0.7);
+
+        // Anime.js floating orb choreography.
+        anime({
+            targets: '.orb-a',
+            translateX: [0, 90, 0],
+            translateY: [0, -65, 0],
+            duration: 15000,
+            easing: 'easeInOutSine',
+            loop: true
+        });
+
+        anime({
+            targets: '.orb-b',
+            translateX: [0, -80, 0],
+            translateY: [0, 50, 0],
+            duration: 17000,
+            easing: 'easeInOutSine',
+            loop: true
+        });
+
+        anime({
+            targets: '.orb-c',
+            translateX: [0, -40, 0],
+            translateY: [0, -70, 0],
+            duration: 19000,
+            easing: 'easeInOutSine',
+            loop: true
+        });
+
+        // Motion One for modern, buttery card interactions.
+        const motionApi = window.Motion || window.motion;
+        if (motionApi && motionApi.animate) {
+            motionApi.animate(
+                '.service',
+                { opacity: [0, 1], transform: ['translateY(18px)', 'translateY(0px)'] },
+                { delay: motionApi.stagger(0.07), duration: 0.55, easing: 'ease-out' }
+            );
+
+            document.querySelectorAll('.pricing, .review, .case-card').forEach((card) => {
+                card.addEventListener('mouseenter', () => {
+                    motionApi.animate(card, { transform: ['translateY(0px)', 'translateY(-5px)'] }, { duration: 0.24 });
+                });
+                card.addEventListener('mouseleave', () => {
+                    motionApi.animate(card, { transform: ['translateY(-5px)', 'translateY(0px)'] }, { duration: 0.24 });
+                });
+            });
+        }
+
+        // FAQ accordion with GSAP height transitions.
+        const faqItems = document.querySelectorAll('.faq-item');
+        faqItems.forEach((item) => {
+            const btn = item.querySelector('.faq-btn');
+            const content = item.querySelector('.faq-content');
+            const icon = btn.querySelector('span:last-child');
+
+            btn.addEventListener('click', () => {
+                const isOpen = item.classList.contains('open');
+
+                faqItems.forEach((other) => {
+                    if (other !== item) {
+                        other.classList.remove('open');
+                        const otherContent = other.querySelector('.faq-content');
+                        const otherIcon = other.querySelector('.faq-btn span:last-child');
+                        gsap.to(otherContent, { maxHeight: 0, duration: 0.3, ease: 'power2.out' });
+                        otherIcon.textContent = '+';
+                    }
+                });
+
+                if (isOpen) {
+                    item.classList.remove('open');
+                    gsap.to(content, { maxHeight: 0, duration: 0.3, ease: 'power2.out' });
+                    icon.textContent = '+';
+                } else {
+                    item.classList.add('open');
+                    gsap.to(content, { maxHeight: content.scrollHeight + 10, duration: 0.34, ease: 'power2.out' });
+                    icon.textContent = '-';
+                }
+            });
+        });
+
+        // Scroll spy for nav highlighting.
+        const sections = ['about', 'services', 'labs', 'pricing', 'contact'];
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    navItems.forEach((link) => {
+                        const href = link.getAttribute('href').replace('#', '');
+                        link.classList.toggle('active', href === entry.target.id);
+                    });
+                }
+            });
+        }, { threshold: 0.45 });
+
+        sections.forEach((id) => {
+            const section = document.getElementById(id);
+            if (section) observer.observe(section);
+        });
+
+        // Soft cursor aura for premium interaction feel.
+        window.addEventListener('mousemove', (event) => {
+            cursorAura.style.opacity = '1';
+            cursorAura.style.left = event.clientX + 'px';
+            cursorAura.style.top = event.clientY + 'px';
+        });
+
+        window.addEventListener('mouseleave', () => {
+            cursorAura.style.opacity = '0';
+        });
+
+        appointmentForm.addEventListener('submit', (event) => {
+            event.preventDefault();
+            const data = new FormData(appointmentForm);
+            const name = (data.get('name') || 'Guest').toString().trim();
+            formStatus.textContent = `Thank you, ${name}. Your appointment request is confirmed. Our concierge will call you shortly.`;
+            appointmentForm.reset();
+        });
+    </script>
+</body>
+</html>
